@@ -1,0 +1,44 @@
+name: Download and ZIP Android Tools
+
+on:
+  workflow_dispatch: # امکان اجرای دستی ورک‌فلو با یک کلیک
+
+jobs:
+  download-tools:
+    runs-on: ubuntu-22.04
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Buildozer and Cache Dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libssl-dev cmake
+        pip install --user --upgrade Cython==0.29.33 kivy buildozer
+        
+        # ساخت یک پروژه فرضی برای اجبار به دانلود SDK و NDK
+        mkdir dummy_app && cd dummy_app
+        echo -e "from kivy.app import App\nclass MainApp(App):\n    def build(self):\n        return None\nif __name__=='__main__':\n    MainApp().run()" > main.py
+        ~/.local/bin/buildozer init
+        
+        # شروع فرآیند دانلود ابزارهای اندروید توسط خود بیلدوزر
+        # دستور زیر فقط ابزارها را دانلود می‌کند و با خطا متوقف می‌شود که طبیعی است
+        ~/.local/bin/buildozer -v android debug || true
+
+    - name: Create ZIP of All Tools
+      run: |
+        # بسته‌بندی تمام ابزارهای دانلود شده (SDK, NDK, Buildozer) در یک فایل زیپ
+        mkdir -p $HOME/output_zip
+        zip -r $HOME/output_zip/android_tools.zip $HOME/.buildozer $HOME/.local/bin/buildozer
+
+    - name: Upload Tools ZIP as Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: kali-linux-python-tools
+        path: /home/runner/output_zip/android_tools.zip
