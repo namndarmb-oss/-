@@ -1,0 +1,25 @@
+name: Download Qwen3 GGUF
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Model
+        run: |
+          mkdir -p models
+          wget -O models/Qwen3-8B-Q5_K_M.gguf \
+          https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q5_K_M.gguf
+
+      - name: Show File
+        run: ls -lh models
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Qwen3-8B-Q5_K_M
+          path: models/Qwen3-8B-Q5_K_M.gguf
+          retention-days: 30
