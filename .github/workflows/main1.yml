@@ -20,9 +20,17 @@ jobs:
 
     - name: Install System Dependencies
       run: |
+        # به‌روزرسانی فهرست بسته‌ها و فعال‌سازی مخزن universe (برای برخی بسته‌ها)
         sudo apt-get update
-        sudo apt-get install -y ccache git libffi-dev libssl-dev autoconf automake libtool pkg-config zlib1g-dev fcitx-bin libfcitx-utils-dev
-        sudo apt-get install -y cmake openjdk-17-jdk unzip zip
+        sudo apt-get install -y --no-install-recommends software-properties-common
+        sudo add-apt-repository -y universe
+        sudo apt-get update
+
+        # نصب وابستگی‌های مورد نیاز برای ساخت
+        sudo apt-get install -y --no-install-recommends \
+          ccache git libffi-dev libssl-dev autoconf automake libtool pkg-config zlib1g-dev \
+          fcitx-bin libfcitx5utils-dev \
+          cmake openjdk-17-jdk unzip zip
 
     - name: Install Buildozer and Cython
       run: |
@@ -32,10 +40,10 @@ jobs:
 
     - name: Build APK with Buildozer
       run: |
-        # اگر فایل buildozer.spec ندارید، خط زیر آن را می‌سازد
+        # اگر فایل buildozer.spec ندارید، آن را می‌سازد
         [ -f buildozer.spec ] || buildozer init
 
-        # اجرای فرآیند ساخت به صورت خودکار
+        # اجرای فرآیند ساخت
         buildozer -v android debug
       env:
         # پذیرش خودکار قوانین اندروید SDK
